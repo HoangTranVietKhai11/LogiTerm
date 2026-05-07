@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tra cứu thuật ngữ chuyên ngành Logistics và Supply Chain Management - Đầy đủ tiếng Anh và tiếng Việt" />
+  <title>LogiTerm – Từ điển Logistics & SCM</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <i class="fas fa-ship"></i>
+      </div>
+      <div class="loading-bar-wrapper">
+        <div class="loading-bar"></div>
+      </div>
+      <p class="loading-text">Đang tải dữ liệu...</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="app hidden">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header-inner container">
+        <a href="#" class="brand" id="brand-link">
+          <div class="brand-icon">
+            <i class="fas fa-ship"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">LogiTerm</span>
+            <span class="brand-sub">Logistics & SCM Dictionary</span>
+          </div>
+        </a>
+
+        <nav class="header-nav">
+          <button class="nav-btn" id="btn-add" title="Thêm từ mới">
+            <i class="fas fa-plus-circle"></i>
+            <span>Thêm từ</span>
+          </button>
+          <button class="nav-btn" id="btn-home" title="Trang chủ">
+            <i class="fas fa-home"></i>
+            <span>Trang chủ</span>
+          </button>
+          <button class="nav-btn" id="btn-favorites" title="Yêu thích">
+            <i class="fas fa-bookmark"></i>
+            <span>Yêu thích</span>
+            <span class="badge" id="fav-badge">0</span>
+          </button>
+          <button class="nav-btn theme-toggle" id="theme-toggle" title="Chuyển theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero-section">
+      <div class="hero-bg-pattern"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-globe-asia"></i>
+          <span>Logistics & Supply Chain</span>
+        </div>
+        <h1 class="hero-title">Từ điển chuyên ngành<br /><span class="gradient-text">Logistics & SCM</span></h1>
+        <p class="hero-subtitle">Tra cứu nhanh hơn 50 thuật ngữ, viết tắt và khái niệm phổ biến trong<br />xuất nhập khẩu, vận tải và quản lý chuỗi cung ứng.</p>
+
+        <!-- Search Bar -->
+        <div class="search-wrapper">
+          <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Tìm kiếm thuật ngữ, ví dụ: BL, FOB, Incoterms..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="search-clear" id="search-clear" title="Xóa tìm kiếm">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="search-hint">
+            <span><i class="fas fa-lightbulb"></i> Thử: ETA, FOB, CIF, Incoterms, Hải quan...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="dashboard container" id="dashboard-section">
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-total">
+          <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+          <div class="stat-body">
+            <div class="stat-number" id="stat-total-num">0</div>
+            <div class="stat-label">Tổng thuật ngữ</div>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-bookmarks">
+          <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+          <div class="stat-body">
+            <div class="stat-number" id="stat-bookmark-num">0</div>
+            <div class="stat-label">Đã lưu</div>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-categories">
+          <div class="stat-icon"><i class="fas fa-tags"></i></div>
+          <div class="stat-body">
+            <div class="stat-number" id="stat-cat-num">0</div>
+            <div class="stat-label">Danh mục</div>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-popular">
+          <div class="stat-icon"><i class="fas fa-fire"></i></div>
+          <div class="stat-body">
+            <div class="stat-number" id="stat-popular-cat">—</div>
+            <div class="stat-label">Phổ biến nhất</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content container">
+
+      <!-- Category Filters -->
+      <div class="filters-section">
+        <div class="filters-label">
+          <i class="fas fa-filter"></i>
+          <span>Lọc theo danh mục</span>
+        </div>
+        <div class="filters-row" id="filters-row">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Active view title -->
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title" id="section-title">Tất cả thuật ngữ</h2>
+          <span class="result-count" id="result-count">0 thuật ngữ</span>
+        </div>
+        <div class="sort-control">
+          <i class="fas fa-sort-amount-down"></i>
+          <select id="sort-select" class="sort-select">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="az">Từ A đến Z</option>
+            <option value="za">Từ Z đến A</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Terms Grid -->
+      <div class="terms-grid" id="terms-grid">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon"><i class="fas fa-search-minus"></i></div>
+        <h3 class="empty-title">Không tìm thấy thuật ngữ</h3>
+        <p class="empty-desc">Thử tìm kiếm với từ khóa khác hoặc chọn danh mục khác.</p>
+        <button class="btn-reset" id="btn-reset">
+          <i class="fas fa-redo"></i> Xem tất cả thuật ngữ
+        </button>
+      </div>
+
+    </main>
+
+    <!-- ===== FAVORITES VIEW ===== -->
+    <main class="main-content container hidden" id="favorites-view">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-bookmark"></i> Thuật ngữ yêu thích</h2>
+        <span class="result-count" id="fav-count">0 thuật ngữ</span>
+      </div>
+      <div class="terms-grid" id="fav-grid"></div>
+      <div class="empty-state hidden" id="fav-empty">
+        <div class="empty-icon"><i class="fas fa-bookmark"></i></div>
+        <h3 class="empty-title">Chưa có thuật ngữ nào</h3>
+        <p class="empty-desc">Bấm vào biểu tượng <i class="fas fa-bookmark"></i> trên mỗi thẻ để lưu thuật ngữ yêu thích.</p>
+        <button class="btn-reset" id="btn-go-home">
+          <i class="fas fa-arrow-left"></i> Quay lại tra cứu
+        </button>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <i class="fas fa-ship"></i>
+          <span>LogiTerm © 2025</span>
+        </div>
+        <p class="footer-note">Từ điển thuật ngữ Logistics & Supply Chain Management</p>
+      </div>
+    </footer>
+
+  </div><!-- /app -->
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" title="Đóng">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-abbr-wrap">
+          <span class="modal-abbr" id="modal-abbr"></span>
+          <button class="btn-speak" id="btn-speak" title="Nghe phát âm">
+            <i class="fas fa-volume-up"></i>
+          </button>
+          <span class="modal-category-badge" id="modal-cat-badge"></span>
+        </div>
+        <h2 class="modal-fullname" id="modal-title"></h2>
+        <p class="modal-vietnamese" id="modal-vn"></p>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4><i class="fas fa-info-circle"></i> Mô tả</h4>
+          <p id="modal-desc"></p>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fas fa-file-alt"></i> Ví dụ thực tế trên chứng từ</h4>
+          <div class="modal-example" id="modal-example"></div>
+        </div>
+        <div class="modal-section" id="modal-related-section">
+          <h4><i class="fas fa-link"></i> Thuật ngữ liên quan</h4>
+          <div class="modal-related-tags" id="modal-related"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-copy-btn" id="modal-copy-btn" title="Sao chép">
+          <i class="fas fa-copy"></i>
+          <span id="modal-copy-text">Sao chép</span>
+        </button>
+        <button class="modal-bookmark-btn" id="modal-bookmark-btn">
+          <i class="fas fa-bookmark"></i>
+          <span id="modal-bookmark-text">Lưu thuật ngữ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADD TERM MODAL ===== -->
+  <div class="modal-overlay hidden" id="add-modal-overlay" role="dialog">
+    <div class="modal-box add-modal-box">
+      <button class="modal-close" id="add-modal-close" title="Đóng">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-header add-modal-header">
+        <h2 class="modal-fullname">Thêm Thuật Ngữ Mới</h2>
+        <p class="modal-vietnamese">Lưu trữ các từ vựng chuyên ngành của riêng bạn</p>
+      </div>
+
+      <div class="modal-body">
+        <form id="add-term-form" class="add-term-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="add-abbr">Mã từ / Viết tắt <span class="required">*</span></label>
+              <input type="text" id="add-abbr" required placeholder="VD: L/C">
+            </div>
+            <div class="form-group">
+              <label for="add-cat">Danh mục <span class="required">*</span></label>
+              <select id="add-cat" required></select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="add-fullname">Tên đầy đủ tiếng Anh <span class="required">*</span></label>
+            <input type="text" id="add-fullname" required placeholder="VD: Letter of Credit">
+          </div>
+
+          <div class="form-group">
+            <label for="add-vn">Nghĩa tiếng Việt</label>
+            <input type="text" id="add-vn" placeholder="VD: Tín dụng thư">
+          </div>
+
+          <div class="form-group">
+            <label for="add-desc">Giải nghĩa chi tiết <span class="required">*</span></label>
+            <textarea id="add-desc" rows="3" required placeholder="Nhập định nghĩa, cách sử dụng..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="add-example">Ví dụ thực tế</label>
+            <textarea id="add-example" rows="2" placeholder="Ví dụ câu tiếng Anh chứa từ này..."></textarea>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" id="btn-cancel-add">Hủy</button>
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-save"></i> Lưu
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
